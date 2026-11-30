@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { BRAND } from "../config";
-import { services } from "../data";
+import { categories, services } from "../data";
 
 export default function Footer() {
   return (
@@ -22,6 +22,7 @@ export default function Footer() {
           <h4>Company</h4>
           <Link to="/about">About</Link>
           <Link to="/services">Services</Link>
+          {categories.map((c) => <Link key={c.id} to={`/services/${c.slug}`}>{c.title}</Link>)}
           <Link to="/contact">Contact</Link>
         </div>
         <div>

@@ -1,8 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { services, process } from "../data";
+import { ArrowRight, ArrowUpRight, Check, Clock, RefreshCw } from "lucide-react";
+import { services, categories, serviceExtras, process } from "../data";
 import SectionHead from "../components/SectionHead";
+import Breadcrumbs from "../components/Breadcrumbs";
 import Reveal from "../components/Reveal";
 import TiltCard from "../components/TiltCard";
 import AnimatedIcon from "../components/AnimatedIcon";
@@ -13,10 +14,19 @@ export default function ServiceDetail() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
-  const related = services.filter((s) => s.slug !== slug);
+  const category = categories.find((c) => c.services.includes(service.id));
+  const extra = serviceExtras[service.id] || { packages: [], requirements: [] };
+  const sameCat = services.filter((s) => s.slug !== slug && category && category.services.includes(s.id));
+  const others = services.filter((s) => s.slug !== slug && (!category || !category.services.includes(s.id)));
+  const related = [...sameCat, ...others].slice(0, 3);
+
+  const crumbs = [{ label: "Home", to: "/" }, { label: "Services", to: "/services" }];
+  if (category) crumbs.push({ label: category.title, to: `/services/${category.slug}` });
+  crumbs.push({ label: service.title });
 
   return (
     <div className="container page-top">
+      <Breadcrumbs items={crumbs} />
       <SectionHead kicker={service.tag} title={service.title} sub={service.desc} />
 
       <Reveal>
@@ -45,8 +55,51 @@ export default function ServiceDetail() {
           <div className="chips-row">
             {service.tools.map((t) => <span key={t} className="chip">{t}</span>)}
           </div>
+          {category && (
+            <div style={{ marginTop: 20 }}>
+              <Link to={`/services/${category.slug}`} className="more">Part of {category.title} <ArrowUpRight size={16} /></Link>
+            </div>
+          )}
         </div>
       </Reveal>
+
+      {/* ---------- PACKAGES ---------- */}
+      <section className="section">
+        <SectionHead kicker="Packages" title="Choose a package" sub="Three tiers for this service. Final pricing depends on your scope, so every package starts with a free quote." />
+        <div className="grid-3 pkg-grid">
+          {extra.packages.map((p, i) => (
+            <Reveal key={p.name} delay={0.12 * i}>
+              <TiltCard className={`pk ${p.hot ? "hot" : ""}`}>
+                {p.hot && <span className="badge-pop">MOST POPULAR</span>}
+                <h3>{p.name}</h3>
+                <div className="pk-price">Custom quote</div>
+                <div className="pkg-meta">
+                  <span><Clock size={15} /> {p.delivery}</span>
+                  <span><RefreshCw size={15} /> {p.revisions}</span>
+                </div>
+                <ul className="checks">
+                  {p.feats.map((f) => <li key={f}><Check size={16} /> {f}</li>)}
+                </ul>
+                <Link to={`/contact?service=${service.slug}`} className={`btn ${p.hot ? "btn-light" : "btn-ghost"} block`}>Get a quote</Link>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- REQUIREMENTS ---------- */}
+      <section className="section">
+        <SectionHead kicker="Before we start" title="What we need from you" sub="A short list, so your project starts fast and without back-and-forth." />
+        <Reveal>
+          <TiltCard className="req-card">
+            <ul className="req-list">
+              {extra.requirements.map((r, i) => (
+                <li key={r}><span className="req-n">{String(i + 1).padStart(2, "0")}</span> {r}</li>
+              ))}
+            </ul>
+          </TiltCard>
+        </Reveal>
+      </section>
 
       {/* ---------- HOW IT WORKS ---------- */}
       <section className="section">

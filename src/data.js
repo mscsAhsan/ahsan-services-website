@@ -115,6 +115,124 @@ export const services = [
   },
 ];
 
+export const categories = [
+  {
+    id: "website-development", slug: "website-development", title: "Website Development",
+    tag: "Websites, redesigns and web apps",
+    desc: "Fast, beautiful websites and web apps that look sharp on every device and turn visitors into customers.",
+    long: "Your website is often the first thing a customer sees. We build sites that load fast, look sharp on every screen and make it obvious what to do next - from a simple business site to a full web app with dashboards. WordPress, Shopify, React or HTML/CSS: we pick the stack that fits your budget and your plans, and we handle the technical setup - speed, SEO basics and hosting - for you.",
+    image: "/images/category-website-development.jpg",
+    services: ["websites", "redesign", "web-apps"],
+    benefits: [
+      "Fast loading and mobile-first on every page",
+      "SEO basics and speed tuning included",
+      "WordPress, Shopify, React or HTML/CSS - the stack that fits you",
+      "Hosting and domain setup handled for you",
+      "Clear calls to action that turn visitors into customers",
+    ],
+    faqs: [services[1].faqs[1], services[2].faqs[1], services[3].faqs[1], services[1].faqs[3]],
+  },
+  {
+    id: "ai-assistants", slug: "ai-assistants", title: "AI Assistants",
+    tag: "Chatbots and agents that talk to your customers",
+    desc: "AI chatbots and voice agents that answer from your own content, book appointments and hand over to a human when needed.",
+    long: "Customers expect an answer right away, even outside office hours. Our assistants answer from your own content - your docs, pages and FAQs - on your website or WhatsApp, and our voice agents answer calls, book appointments and follow up with leads. You set the rules and the limits, and a human takes over whenever one is needed.",
+    image: "/images/category-ai-assistants.jpg",
+    services: ["chatbots", "agents"],
+    benefits: [
+      "Answers from your own content, not guesswork",
+      "Website chat and WhatsApp, plus phone calls with voice agents",
+      "Books appointments and follows up with leads",
+      "Human handoff when a person is needed",
+      "Multi-language replies that match how your visitors write",
+    ],
+    faqs: [services[4].faqs[1], services[5].faqs[1], services[5].faqs[2], services[4].faqs[3]],
+  },
+  {
+    id: "ai-automation", slug: "ai-automation", title: "AI & Automation",
+    tag: "Machine learning and tools that save hours",
+    desc: "Custom AI models, tools and automations that do real work on your data - built, tested and shipped.",
+    long: "AI only matters when it works on your real data. We build custom models, small AI tools and automations that take over repetitive work - from data entry and reports to full machine learning systems. We start with a working version of the most painful task, then add more once it proves itself. Everything we build, including the model and the code, is yours.",
+    image: "/images/category-ai-automation.jpg",
+    services: ["ai-web", "ai-ml", "automation"],
+    benefits: [
+      "Built and tested on your real data",
+      "Deployed as tools your team can use without code",
+      "You own the model and the code",
+      "Start small with a working version, then iterate",
+      "Support included after launch",
+    ],
+    faqs: [services[0].faqs[3], services[6].faqs[1], services[6].faqs[2], services[7].faqs[1]],
+  },
+];
+
+export const serviceExtras = {
+  "ai-web": {
+    packages: [
+      { name: "Basic", delivery: "1-2 weeks", revisions: "1 revision", feats: ["1-page AI web app", "Chatbot widget", "Responsive design", "Basic SEO setup", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "3-4 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "Multi-page app + API", "Admin dashboard", "AI features on your data", "30 days support"] },
+      { name: "Premium", delivery: "6 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "Custom AI features", "Cloud deployment", "Analytics setup", "Priority support"] },
+    ],
+    requirements: ["A short description of the product and what it should do", "Any content, accounts or examples of products you like", "Access to any tools or data the product should connect to"],
+  },
+  "websites": {
+    packages: [
+      { name: "Basic", delivery: "1 week", revisions: "1 revision", feats: ["Up to 5 pages", "Responsive design", "Contact form", "Basic SEO setup", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "2 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "Custom design", "CMS you can edit", "Speed tuning", "30 days support"] },
+      { name: "Premium", delivery: "3-4 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "E-commerce store", "Custom features", "Analytics setup", "Priority support"] },
+    ],
+    requirements: ["Your text content, logo and images (or we help you put them together)", "Domain and hosting access, or we set it up for you", "One or two websites you like as examples"],
+  },
+  "redesign": {
+    packages: [
+      { name: "Basic", delivery: "1 week", revisions: "1 revision", feats: ["Homepage + 3 pages", "Modern design refresh", "Mobile fixes", "Content kept intact", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "2-3 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "Full redesign up to 10 pages", "Mobile-first rebuild", "SEO and redirects kept", "30 days support"] },
+      { name: "Premium", delivery: "4 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "Conversion review", "Speed optimisation", "Analytics setup", "Priority support"] },
+    ],
+    requirements: ["Access to your current website and hosting", "Your content, logo and brand material", "What you want to keep, and what is not working today"],
+  },
+  "web-apps": {
+    packages: [
+      { name: "Basic", delivery: "2 weeks", revisions: "1 revision", feats: ["Single dashboard", "1 data source", "Tables and charts", "Responsive design", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "3-4 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "Multiple views", "Auth and user accounts", "2-3 data sources", "30 days support"] },
+      { name: "Premium", delivery: "6 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "Roles and permissions", "API integrations", "Cloud deployment", "Priority support"] },
+    ],
+    requirements: ["A description of the data and the workflow", "Access to your databases, spreadsheets or APIs", "Who will use it, and what each role should see"],
+  },
+  "chatbots": {
+    packages: [
+      { name: "Basic", delivery: "1 week", revisions: "1 revision", feats: ["Website chat widget", "FAQ-based answers", "Contact handoff", "Basic setup", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "2 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "Trained on your docs and pages", "WhatsApp integration", "Multi-language replies", "30 days support"] },
+      { name: "Premium", delivery: "3-4 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "Human handoff flows", "Conversation analytics", "Ongoing tuning", "Priority support"] },
+    ],
+    requirements: ["Your docs, pages, FAQs or product information", "Where the assistant should live: website, WhatsApp, or both", "How it should hand over to a human"],
+  },
+  "agents": {
+    packages: [
+      { name: "Basic", delivery: "2 weeks", revisions: "1 revision", feats: ["Voice agent for 1 workflow", "Call answering", "Message taking", "Basic setup", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "3-4 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "Chat + voice", "Appointment booking", "CRM integration", "30 days support"] },
+      { name: "Premium", delivery: "6 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "Multiple agents", "Full phone handling", "Tool integrations", "Priority support"] },
+    ],
+    requirements: ["What the agent should do: answer calls, book, follow up", "Your calendar, CRM or tools it should connect to", "The rules, limits and handoff points you want"],
+  },
+  "ai-ml": {
+    packages: [
+      { name: "Basic", delivery: "2-3 weeks", revisions: "1 revision", feats: ["Data review", "Prototype model", "Results report", "Honest feasibility note", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "4-6 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "Trained model", "API deployment", "Basic dashboard", "30 days support"] },
+      { name: "Premium", delivery: "8 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "Full ML system", "Dashboard and monitoring", "Documentation", "Priority support"] },
+    ],
+    requirements: ["A description of the problem and the data you have", "Access to your data, or a sample of it", "How you want to use the model once it is built"],
+  },
+  "automation": {
+    packages: [
+      { name: "Basic", delivery: "1 week", revisions: "1 revision", feats: ["1 workflow automated", "1 tool integration", "Run instructions", "Basic setup", "7 days support"] },
+      { name: "Standard", hot: true, delivery: "2-3 weeks", revisions: "2 revisions", feats: ["Everything in Basic", "3 workflows", "Multiple integrations", "Error alerts", "30 days support"] },
+      { name: "Premium", delivery: "4-6 weeks", revisions: "3 revisions", feats: ["Everything in Standard", "Custom AI tool", "Data pipelines", "API integrations", "Priority support"] },
+    ],
+    requirements: ["Which repetitive task hurts most", "The tools involved and access to them", "An example of the task done by hand today"],
+  },
+};
+
 export const stats = [
   { to: 50, suffix: "+", label: "Projects delivered" },
   { to: 30, suffix: "+", label: "Happy clients" },

@@ -1,10 +1,13 @@
-# QuantAI - Dark Navy / Violet Services Website (Vite + React)
+# QuantAI - Premium White / Violet Services Website (Vite + React)
 
 AI & Web Engineering · Websites · Website Redesign · Web Apps & Dashboards · AI Chatbots & Assistants · AI Agents & Voice Agents · AI/ML · AI Tools & Automation
 
-Features: custom cursor, staggered page transitions, preloader, animated icons & orbit hero,
-interactive neural-network canvas, 3D tilt cards, count-up stats, **AI chatbot (Groq + Cohere fallback)**
-and a working contact form.
+Features: custom cursor, staggered page transitions, animated icons & orbit hero,
+interactive neural-network canvas, 3D tilt cards, glassmorphism cards and floating glass navbar,
+count-up stats, **AI chatbot (Groq + Cohere fallback)**
+and a working contact form. Services are organised in 3 categories (Website Development, AI Assistants,
+AI & Automation) with a dedicated page per category and per-service packages (Basic / Standard / Premium,
+all "Custom quote" - no fixed pricing).
 
 ## 1. Run it locally
 ```bash
@@ -63,8 +66,8 @@ Sessions last 7 days. Without `ADMIN_PASSWORD` the login page shows setup steps;
 ```
 server/   Express API + Groq/Cohere logic
 api/      Vercel serverless versions of the same endpoints
-src/components/  Cursor, PageWrap (transitions), Preloader, Chatbot, OrbitVisual, NeuralBackground, ...
-src/pages/       Home, Services, About, Contact, ServiceDetail, AdminPage, NotFound
+src/components/  Cursor, PageWrap (transitions), Chatbot, OrbitVisual, NeuralBackground, ...
+src/pages/       Home, Services, CategoryPage, About, Contact, ServiceDetail, AdminPage, NotFound
 api/admin/       Admin login, messages, queries and stats endpoints (Turso + HMAC sessions)
 api/_lib/        Turso client and session-token helpers
 ```
