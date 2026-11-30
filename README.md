@@ -1,6 +1,6 @@
-# Ahsan Services - Premium Red/Dark Services Website (Vite + React)
+# QuantAI - Dark Navy / Violet Services Website (Vite + React)
 
-AI & Web Engineering · Websites · Web Apps & Dashboards · AI Chatbots & Assistants · AI/ML · AI Tools & Automation
+AI & Web Engineering · Websites · Website Redesign · Web Apps & Dashboards · AI Chatbots & Assistants · AI Agents & Voice Agents · AI/ML · AI Tools & Automation
 
 Features: custom cursor, staggered page transitions, preloader, animated icons & orbit hero,
 interactive neural-network canvas, 3D tilt cards, count-up stats, **AI chatbot (Groq + Cohere fallback)**
@@ -22,7 +22,7 @@ Check the keys are loaded: http://localhost:8787/api/health  ->  `{"ok":true,"gr
 ## 2. Make it yours
 | What | File |
 |---|---|
-| Brand name, email, WhatsApp, socials | `src/config.js` |
+| Brand name, emails, WhatsApp, location | `src/config.js` |
 | Services, stats, packages | `src/data.js` |
 | About page story | `src/pages/About.jsx` |
 | Chatbot personality & knowledge | `SYSTEM_PROMPT` in `server/llm.js` |
@@ -67,5 +67,4 @@ src/components/  Cursor, PageWrap (transitions), Preloader, Chatbot, OrbitVisual
 src/pages/       Home, Services, About, Contact, ServiceDetail, AdminPage, NotFound
 api/admin/       Admin login, messages, queries and stats endpoints (Turso + HMAC sessions)
 api/_lib/        Turso client and session-token helpers
-prompts/website-prompt.json   The full JSON design/build prompt for this site
 ```
