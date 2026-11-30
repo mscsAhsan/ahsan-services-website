@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// Interactive "neural network" canvas: red nodes that drift, connect and react to the mouse.
+// Interactive "neural network" canvas: soft violet/teal nodes that drift, connect and react to the mouse (light theme: low opacity so they read as a subtle texture on white).
 export default function NeuralBackground() {
   const ref = useRef(null);
 
@@ -36,7 +36,7 @@ export default function NeuralBackground() {
         if (n.y < 0 || n.y > h) n.vy *= -1;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(34,211,238,0.85)";
+        ctx.fillStyle = "rgba(8,145,178,0.55)";
         ctx.fill();
       }
       for (let i = 0; i < nodes.length; i++) {
@@ -44,14 +44,14 @@ export default function NeuralBackground() {
           const a = nodes[i], b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < 130) {
-            ctx.strokeStyle = `rgba(124,58,237,${(1 - d / 130) * 0.35})`;
+            ctx.strokeStyle = `rgba(124,58,237,${(1 - d / 130) * 0.28})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
         const m = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
         if (m < 170) {
-          ctx.strokeStyle = `rgba(34,211,238,${(1 - m / 170) * 0.6})`;
+          ctx.strokeStyle = `rgba(8,145,178,${(1 - m / 170) * 0.45})`;
           ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }

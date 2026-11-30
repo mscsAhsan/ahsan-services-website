@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 // Custom cursor: comet trail + rotating dashed ring + magnetic pull +
-// click shockwave + blinking caret on text fields + soft red glow.
+// click shockwave + blinking caret on text fields + soft violet glow.
 // Only enabled on devices with a real mouse (pointer: fine).
 // The core follows the mouse instantly; the trail and ring follow on springs.
 export default function Cursor() {
@@ -87,9 +87,9 @@ export default function Cursor() {
   if (!enabled) return null;
 
   const ring = {
-    default: { width: 44, height: 44, marginLeft: -22, marginTop: -22, borderColor: "rgba(34,211,238,0.9)", backgroundColor: "rgba(124,58,237,0)", borderRadius: "50%" },
-    link: { width: 62, height: 62, marginLeft: -31, marginTop: -31, borderColor: "rgba(34,211,238,1)", backgroundColor: "rgba(124,58,237,0.18)", borderRadius: "50%" },
-    text: { width: 3, height: 30, marginLeft: -1.5, marginTop: -15, borderColor: "rgba(34,211,238,0)", backgroundColor: "rgba(34,211,238,0.95)", borderRadius: "2px" },
+    default: { width: 44, height: 44, marginLeft: -22, marginTop: -22, borderColor: "rgba(8,145,178,0.9)", backgroundColor: "rgba(124,58,237,0)", borderRadius: "50%" },
+    link: { width: 62, height: 62, marginLeft: -31, marginTop: -31, borderColor: "rgba(8,145,178,1)", backgroundColor: "rgba(124,58,237,0.10)", borderRadius: "50%" },
+    text: { width: 3, height: 30, marginLeft: -1.5, marginTop: -15, borderColor: "rgba(8,145,178,0)", backgroundColor: "rgba(8,145,178,0.95)", borderRadius: "2px" },
   };
 
   return (
