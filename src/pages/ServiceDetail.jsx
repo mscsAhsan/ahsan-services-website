@@ -20,13 +20,13 @@ export default function ServiceDetail() {
       <SectionHead kicker={service.tag} title={service.title} sub={service.desc} />
 
       <Reveal>
-        <img src={service.image} alt={`${service.title} - abstract dark red visual`} loading="lazy" className="detail-hero-img" />
+        <img src={service.image} alt={`${service.title} - realistic photo`} loading="lazy" className="detail-hero-img" />
       </Reveal>
 
       {/* ---------- OVERVIEW + INCLUDED + TOOLS ---------- */}
       <Reveal className="svc-row">
         <TiltCard className="svc-visual" max={8}>
-          <img src={service.image} alt={`${service.title} - abstract dark red visual`} loading="lazy" className="svc-img" />
+          <img src={service.image} alt={`${service.title} - realistic photo`} loading="lazy" className="svc-img" />
           <div className="svc-img-shade" />
           <motion.div className="big-icon" animate={{ rotate: [0, 4, -4, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
             <AnimatedIcon icon={service.icon} size={54} box={110} />
@@ -84,7 +84,7 @@ export default function ServiceDetail() {
             <Reveal key={s.id} delay={0.08 * (i % 3)}>
               <TiltCard className="svc-card">
                 <div className="svc-card-img">
-                  <img src={s.image} alt={`${s.title} - abstract dark red visual`} loading="lazy" />
+                  <img src={s.image} alt={`${s.title} - realistic photo`} loading="lazy" />
                 </div>
                 <div className="svc-top">
                   <AnimatedIcon icon={s.icon} delay={i * 0.25} />

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Linkedin, Github } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { BRAND } from "../config";
 import { services } from "../data";
 
@@ -9,14 +9,10 @@ export default function Footer() {
       <div className="container foot-grid">
         <div>
           <Link to="/" className="logo">
-            <img src="/logo.svg" alt="Ahsan Services logo" className="logo-img" />
+            <img src="/logo.svg" alt="QuantAI logo" className="logo-img" />
             <span className="logo-name">{BRAND.name}</span>
           </Link>
-          <p className="foot-about">{BRAND.tagline}. AI-powered web apps and intelligent systems, engineered end to end.</p>
-          <div className="socials">
-            <a href={BRAND.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
-            <a href={BRAND.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
-          </div>
+          <p className="foot-about">{BRAND.tagline}. Modern websites, web apps and AI-powered tools for small businesses.</p>
         </div>
         <div>
           <h4>Services</h4>
@@ -31,6 +27,7 @@ export default function Footer() {
         <div>
           <h4>Contact</h4>
           <a href={`mailto:${BRAND.email}`}><Mail size={14} /> {BRAND.email}</a>
+          <a href={`mailto:${BRAND.salesEmail}`}><Mail size={14} /> {BRAND.salesEmail}</a>
           <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer"><Phone size={14} /> {BRAND.whatsappDisplay}</a>
           <span><MapPin size={14} /> {BRAND.location}</span>
         </div>

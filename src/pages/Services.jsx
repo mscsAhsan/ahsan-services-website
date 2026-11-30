@@ -17,7 +17,7 @@ export default function Services() {
         {services.map((s, i) => (
           <Reveal key={s.id} className={`svc-row ${i % 2 ? "flip" : ""}`}>
             <TiltCard className="svc-visual" max={8}>
-              <img src={s.image} alt={`${s.title} - abstract dark red visual`} loading="lazy" className="svc-img" />
+              <img src={s.image} alt={`${s.title} - realistic photo`} loading="lazy" className="svc-img" />
               <div className="svc-img-shade" />
               <motion.div className="big-icon" animate={{ rotate: [0, 4, -4, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
                 <AnimatedIcon icon={s.icon} size={54} box={110} />

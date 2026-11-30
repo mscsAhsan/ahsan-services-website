@@ -14,7 +14,7 @@ import TiltCard from "../components/TiltCard";
 import AnimatedIcon from "../components/AnimatedIcon";
 import Counter from "../components/Counter";
 
-const words = ["AI & Web Engineering", "Websites", "Web Apps & Dashboards", "AI Chatbots & Assistants", "Machine Learning", "AI Tools & Automation"];
+const words = ["AI & Web Engineering", "Websites", "Website Redesign", "Web Apps & Dashboards", "AI Chatbots & Assistants", "AI Agents & Voice Agents", "Machine Learning", "AI Tools & Automation"];
 
 function RotatingWord() {
   const [i, setI] = useState(0);
@@ -77,13 +77,13 @@ export default function Home() {
 
       {/* ---------- SERVICES ---------- */}
       <section className="section container">
-        <SectionHead kicker="What we do" title="Our services" sub="Six core areas. Mix and match to fit your goals." />
+        <SectionHead kicker="What we do" title="Our services" sub="Eight core areas. Mix and match to fit your goals." />
         <div className="grid-3">
           {services.map((s, i) => (
             <Reveal key={s.id} delay={0.08 * (i % 3)}>
               <TiltCard className="svc-card">
                 <div className="svc-card-img">
-                  <img src={s.image} alt={`${s.title} - abstract dark red visual`} loading="lazy" />
+                  <img src={s.image} alt={`${s.title} - realistic photo`} loading="lazy" />
                 </div>
                 <div className="svc-top">
                   <AnimatedIcon icon={s.icon} delay={i * 0.25} />

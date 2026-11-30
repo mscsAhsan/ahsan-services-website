@@ -1,5 +1,4 @@
 import { Zap, Shield, Layers, HeartHandshake } from "lucide-react";
-import { BRAND } from "../config";
 import { stats } from "../data";
 import SectionHead from "../components/SectionHead";
 import Reveal from "../components/Reveal";
@@ -20,7 +19,7 @@ export default function About() {
       <SectionHead kicker="About us" title="Who we are" />
       <Reveal className="about-text">
         <p className="lead">
-          {BRAND.name} is a studio focused on one thing: building intelligent digital products. We design and ship AI-powered web apps, full-stack platforms, machine learning systems, chatbots and automations - from the first sketch to a live product real users can rely on.
+          QuantAI builds intelligent digital experiences - modern websites, web apps and AI-powered tools for small businesses in the US and Europe. Every project starts with a free quote and honest pricing.
         </p>
         <p className="muted">
           The stack is Python, PyTorch and TensorFlow for the AI side, and React, Next.js, Node.js, Flask and FastAPI for the web side, with PostgreSQL underneath. Every project follows the same approach: a working version first, then test, measure and improve.
@@ -28,7 +27,7 @@ export default function About() {
       </Reveal>
 
       <Reveal>
-        <img src="/images/about.jpg" alt="Abstract visual of circuits merging into a neural network" loading="lazy" className="about-img" />
+        <img src="/images/about.jpg" alt="Modern studio office with glowing monitors" loading="lazy" className="about-img" />
       </Reveal>
 
       <div className="stats section">

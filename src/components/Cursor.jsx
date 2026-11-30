@@ -87,9 +87,9 @@ export default function Cursor() {
   if (!enabled) return null;
 
   const ring = {
-    default: { width: 44, height: 44, marginLeft: -22, marginTop: -22, borderColor: "rgba(255,61,90,0.9)", backgroundColor: "rgba(225,29,72,0)", borderRadius: "50%" },
-    link: { width: 62, height: 62, marginLeft: -31, marginTop: -31, borderColor: "rgba(255,61,90,1)", backgroundColor: "rgba(225,29,72,0.18)", borderRadius: "50%" },
-    text: { width: 3, height: 30, marginLeft: -1.5, marginTop: -15, borderColor: "rgba(255,61,90,0)", backgroundColor: "rgba(255,61,90,0.95)", borderRadius: "2px" },
+    default: { width: 44, height: 44, marginLeft: -22, marginTop: -22, borderColor: "rgba(34,211,238,0.9)", backgroundColor: "rgba(124,58,237,0)", borderRadius: "50%" },
+    link: { width: 62, height: 62, marginLeft: -31, marginTop: -31, borderColor: "rgba(34,211,238,1)", backgroundColor: "rgba(124,58,237,0.18)", borderRadius: "50%" },
+    text: { width: 3, height: 30, marginLeft: -1.5, marginTop: -15, borderColor: "rgba(34,211,238,0)", backgroundColor: "rgba(34,211,238,0.95)", borderRadius: "2px" },
   };
 
   return (

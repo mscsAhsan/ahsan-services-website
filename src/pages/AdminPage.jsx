@@ -3,7 +3,7 @@ import { Mail, MailOpen, MessageSquare, BarChart3, LogOut, Trash2, Search, Refre
 import SectionHead from "../components/SectionHead";
 import Reveal from "../components/Reveal";
 
-const TOKEN_KEY = "ahsan_services_admin_token";
+const TOKEN_KEY = "quantai_admin_token";
 
 function formatDate(value) {
   const date = new Date(value);

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, CheckCircle2, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { BRAND } from "../config";
 import { services } from "../data";
 import SectionHead from "../components/SectionHead";
@@ -39,9 +39,9 @@ export default function Contact() {
   }
 
   const info = [
-    { icon: Mail, t: "Email", v: BRAND.email, href: `mailto:${BRAND.email}` },
-    { icon: MessageCircle, t: "WhatsApp", v: BRAND.whatsappDisplay, href: `https://wa.me/${BRAND.whatsapp}` },
-    { icon: Phone, t: "Website", v: BRAND.site, href: `https://${BRAND.site.replace(/^https?:\/\//, "")}` },
+    { icon: Mail, t: "General enquiries", v: BRAND.email, href: `mailto:${BRAND.email}` },
+    { icon: Mail, t: "Sales", v: BRAND.salesEmail, href: `mailto:${BRAND.salesEmail}` },
+    { icon: Phone, t: "Phone / WhatsApp", v: BRAND.whatsappDisplay, href: `https://wa.me/${BRAND.whatsapp}` },
     { icon: MapPin, t: "Location", v: BRAND.location },
   ];
 
@@ -75,7 +75,7 @@ export default function Contact() {
               </motion.div>
             ) : (
               <motion.form key="form" className="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <label>Your name<input required value={form.name} onChange={set("name")} placeholder="Ali Khan" maxLength={100} /></label>
+                <label>Your name<input required value={form.name} onChange={set("name")} placeholder="Your name" maxLength={100} /></label>
                 <label>Email<input required type="email" value={form.email} onChange={set("email")} placeholder="you@example.com" maxLength={150} /></label>
                 <label>Service
                   <select value={form.service} onChange={set("service")}>
