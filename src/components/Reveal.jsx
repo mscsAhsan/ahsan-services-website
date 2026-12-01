@@ -1,16 +1,9 @@
-import { motion } from "framer-motion";
-
-export default function Reveal({ children, delay = 0, y = 40, className = "", ...rest }) {
+// Layout wrapper kept for API compatibility. The redesign drops scroll-triggered
+// entrance animations, so this renders its children in place.
+export default function Reveal({ children, className = "", as: Tag = "div", delay, y, ...rest }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...rest}
-    >
+    <Tag className={className || undefined} {...rest}>
       {children}
-    </motion.div>
+    </Tag>
   );
 }

@@ -49,15 +49,13 @@ export default function Chatbot() {
       <motion.button
         className="chat-fab"
         onClick={() => setOpen((o) => !o)}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.92 }}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 2.8, type: "spring" }}
-        aria-label="Open chat"
-        data-cursor
+        whileTap={{ scale: 0.94 }}
+        initial={{ scale: 0.6, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.4, type: "spring", stiffness: 260, damping: 20 }}
+        aria-label={open ? "Close chat" : "Open chat"}
+        aria-expanded={open}
       >
-        <span className="fab-ring" />
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
             <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}><X size={26} /></motion.span>
@@ -80,9 +78,9 @@ export default function Chatbot() {
               <span className="chat-avatar"><Sparkles size={18} /></span>
               <div>
                 <strong>Aria</strong>
-                <small><i className="online" /> AI assistant · online</small>
+                <small><i className="online" /> AI assistant, online now</small>
               </div>
-              <button type="button" className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat" data-cursor><X size={20} /></button>
+              <button type="button" className="chat-close" onClick={() => setOpen(false)} aria-label="Close chat"><X size={20} /></button>
             </div>
 
             <div className="chat-body">

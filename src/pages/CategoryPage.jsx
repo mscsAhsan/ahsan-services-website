@@ -1,127 +1,174 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { categories, services, process } from "../data";
-import SectionHead from "../components/SectionHead";
+import { ChevronRight, Layers, Tag, LifeBuoy } from "lucide-react";
+import { categories, getCategory, inSentence } from "../lib/catalog";
+import { useCurrency } from "../lib/currency";
+import { useSeo, breadcrumbLd } from "../lib/seo";
 import Breadcrumbs from "../components/Breadcrumbs";
-import Reveal from "../components/Reveal";
-import TiltCard from "../components/TiltCard";
-import AnimatedIcon from "../components/AnimatedIcon";
-import Magnetic from "../components/Magnetic";
+import SectionHead from "../components/SectionHead";
+import { ServiceCard } from "../components/Cards";
+import Faq from "../components/Faq";
+import ProcessSteps from "../components/ProcessSteps";
+import CtaBand from "../components/CtaBand";
+import Img from "../components/Img";
 import NotFound from "./NotFound";
 
 export default function CategoryPage() {
   const { slug } = useParams();
-  const category = categories.find((c) => c.slug === slug);
+  const category = getCategory(slug);
+  const { format } = useCurrency();
+
+  const crumbs = category
+    ? [
+        { to: "/", label: "Home" },
+        { to: "/services", label: "Services" },
+        { to: category.path, label: category.title },
+      ]
+    : [];
+
+  useSeo({
+    title: category ? `${category.title}: packages and pricing` : "Page not found",
+    description: category?.desc,
+    jsonLd: category ? breadcrumbLd(crumbs) : null,
+  });
+
   if (!category) return <NotFound />;
-  const subs = category.services.map((id) => services.find((s) => s.id === id)).filter(Boolean);
   const others = categories.filter((c) => c.slug !== slug);
+  const name = inSentence(category.title);
+
+  // Map each original "included" item to the page that covers it.
+  const itemLinks = category.items.map((label, i) => ({ label, sub: category.all[i] }));
 
   return (
-    <div className="container page-top">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: category.title }]} />
-
-      <SectionHead kicker={category.tag} title={category.title} sub={category.desc} />
-
-      <Reveal>
-        <img src={category.image} alt={`${category.title} - realistic photo`} loading="lazy" className="detail-hero-img" />
-      </Reveal>
-
-      {/* ---------- INTRO ---------- */}
-      <Reveal className="about-text">
-        <p className="lead">{category.long}</p>
-      </Reveal>
-
-      {/* ---------- WHAT IS INCLUDED ---------- */}
-      <section className="section">
-        <SectionHead kicker="Why this category" title="What you get" />
-        <div className="grid-3">
-          {category.benefits.map((b, i) => (
-            <Reveal key={b} delay={0.08 * (i % 3)}>
-              <TiltCard className="val">
-                <div className="step-n" style={{ fontSize: "1.4rem" }}>{String(i + 1).padStart(2, "0")}</div>
-                <p style={{ marginTop: 8 }}>{b}</p>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ---------- SUBCATEGORIES ---------- */}
-      <section className="section">
-        <SectionHead kicker="Inside this category" title="Services in this category" sub="Pick one to see details, packages and what we need from you." />
-        <div className="grid-3">
-          {subs.map((s, i) => (
-            <Reveal key={s.id} delay={0.08 * (i % 3)}>
-              <TiltCard className="svc-card">
-                <div className="svc-card-img">
-                  <img src={s.image} alt={`${s.title} - realistic photo`} loading="lazy" />
+    <>
+      {/* ---------- HERO ---------- */}
+      <section className="cat-hero">
+        <div className="field" aria-hidden="true" />
+        <div className="wrap">
+          <Breadcrumbs items={crumbs} />
+          <div className="cat-hero-grid">
+            <div>
+              <p className="tag"><category.icon size={18} aria-hidden="true" /> {category.tag}</p>
+              <h1 className="h1">{category.title}</h1>
+              <p className="lead">{category.desc}</p>
+              <div className="facts">
+                <span><Layers size={17} aria-hidden="true" /> <b>{category.all.length}</b> services</span>
+                {category.from != null && (
+                  <span><Tag size={17} aria-hidden="true" /> From <b>{format(category.from)}</b></span>
+                )}
+                <span><LifeBuoy size={17} aria-hidden="true" /> Support included</span>
+              </div>
+              <div className="hero-btns">
+                <a href="#services" className="btn btn-primary lg">See services and prices</a>
+                <Link to={`/contact?service=${category.slug}`} className="btn btn-secondary lg">Get a free quote</Link>
+              </div>
+            </div>
+            <div className="frame glass">
+              <Img src={category.image} alt={`${category.title}: ${category.tag}`} eager />
+              <div className="frame-chip glass">
+                <strong>Tools we use</strong>
+                <div className="chips-row">
+                  {category.tools.map((t) => <span key={t} className="chip">{t}</span>)}
                 </div>
-                <div className="svc-top">
-                  <AnimatedIcon icon={s.icon} delay={i * 0.25} />
-                  <span className="svc-num">{s.num}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- OVERVIEW ---------- */}
+      <section className="section">
+        <div className="wrap overview">
+          <div className="prose">
+            <h2 className="h2" style={{ marginBottom: 20 }}>Overview</h2>
+            <p className="lead">{category.long}</p>
+          </div>
+          <aside className="inc-box" aria-labelledby="inc-title">
+            <h3 id="inc-title">What's included</h3>
+            <ul>
+              {itemLinks.map(({ label, sub }) => (
+                <li key={label}>
+                  {sub ? (
+                    <Link to={sub.path}>{label}<ChevronRight size={16} aria-hidden="true" /></Link>
+                  ) : (
+                    <span>{label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      {/* ---------- SERVICES ---------- */}
+      <section className="section tint" id="services">
+        <div className="wrap">
+          <SectionHead
+            title="Services and prices"
+            sub="Each service has its own page with packages, prices, delivery times and what we need from you."
+          />
+          <div className="svc-grid">
+            {category.all.map((s) => (
+              <ServiceCard
+                key={s.key}
+                service={s}
+                note={s.categorySlug !== category.slug ? `Also listed under ${s.categoryTitle}` : null}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- BENEFITS ---------- */}
+      {category.benefits?.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <SectionHead title={`Why choose us for ${name}`} />
+            <div className="benefits">
+              {category.benefits.map((b) => (
+                <div key={b.t} className="benefit">
+                  <h3>{b.t}</h3>
+                  <p>{b.d}</p>
                 </div>
-                <h3>{s.title}</h3>
-                <p className="muted">{s.tag}</p>
-                <ul className="dots">
-                  {s.items.slice(0, 3).map((it) => <li key={it}>{it}</li>)}
-                </ul>
-                <Link to={`/services/${s.slug}`} className="more">Learn more <ArrowUpRight size={16} /></Link>
-              </TiltCard>
-            </Reveal>
-          ))}
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- PROCESS ---------- */}
+      <section className="section">
+        <div className="wrap">
+          <SectionHead title="How it works" />
+          <ProcessSteps />
         </div>
       </section>
 
-      {/* ---------- HOW IT WORKS ---------- */}
-      <section className="section">
-        <SectionHead kicker="How we work" title="How it works" />
-        <div className="steps">
-          {process.map((p, i) => (
-            <Reveal key={p.n} delay={0.15 * i}>
-              <TiltCard className="step">
-                <div className="step-n">{p.n}</div>
-                <h4>{p.t}</h4>
-                <p className="muted">{p.d}</p>
-              </TiltCard>
-            </Reveal>
-          ))}
+      {/* ---------- FAQ ---------- */}
+      <section className="section tint">
+        <div className="wrap faq-wrap">
+          <SectionHead title="Frequently asked questions" sub={`Questions we hear most about ${name}.`} />
+          <Faq items={category.faqs} />
         </div>
-      </section>
-
-      {/* ---------- FAQS ---------- */}
-      <section className="section">
-        <SectionHead kicker="Good to know" title="Frequently asked questions" />
-        {category.faqs.map((f, i) => (
-          <Reveal key={f.q} delay={0.06 * i}>
-            <h4>{f.q}</h4>
-            <p className="muted">{f.a}</p>
-          </Reveal>
-        ))}
       </section>
 
       {/* ---------- OTHER CATEGORIES ---------- */}
       <section className="section">
-        <SectionHead kicker="Keep exploring" title="Other categories" />
-        <div className="grid-3">
-          {others.map((c, i) => (
-            <Reveal key={c.id} delay={0.08 * i}>
-              <TiltCard className="svc-card">
-                <div className="svc-card-img">
-                  <img src={c.image} alt={`${c.title} - realistic photo`} loading="lazy" />
-                </div>
-                <h3>{c.title}</h3>
-                <p className="muted">{c.tag}</p>
-                <Link to={`/services/${c.slug}`} className="more">Explore category <ArrowUpRight size={16} /></Link>
-              </TiltCard>
-            </Reveal>
-          ))}
+        <div className="wrap">
+          <SectionHead title="Explore other services" />
+          <div className="other-cats">
+            {others.map((c) => (
+              <Link key={c.slug} to={c.path} className="other-cat">
+                <c.icon size={18} aria-hidden="true" /> {c.title}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ---------- CTA ---------- */}
-      <Reveal className="center-cta">
-        <Magnetic><Link to="/contact" className="btn btn-primary">Request a free quote <ArrowRight size={18} /></Link></Magnetic>
-      </Reveal>
-    </div>
+      <CtaBand
+        title={`Start your ${name} project`}
+        to={`/contact?service=${category.slug}`}
+      />
+    </>
   );
 }

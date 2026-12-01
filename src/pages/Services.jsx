@@ -1,80 +1,104 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { categories, services } from "../data";
-import SectionHead from "../components/SectionHead";
+import { categories, allSubs } from "../lib/catalog";
+import { useCurrency } from "../lib/currency";
+import { useSeo, breadcrumbLd } from "../lib/seo";
 import Breadcrumbs from "../components/Breadcrumbs";
-import Reveal from "../components/Reveal";
-import AnimatedIcon from "../components/AnimatedIcon";
-import TiltCard from "../components/TiltCard";
-import Magnetic from "../components/Magnetic";
+import SectionHead from "../components/SectionHead";
+import CurrencyToggle from "../components/CurrencyToggle";
+import CtaBand from "../components/CtaBand";
+import Img from "../components/Img";
+
+const crumbs = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+];
 
 export default function Services() {
+  const { format } = useCurrency();
+  useSeo({
+    title: "Services",
+    description: `Websites, web apps, AI chatbots, AI agents, machine learning and automation. ${allSubs.length} services with clear packages, prices and delivery times.`,
+    jsonLd: breadcrumbLd(crumbs),
+  });
+
   return (
-    <div className="container page-top">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Services" }]} />
-      <SectionHead kicker="What we do" title="Services" sub="Three categories, eight services. Pick a category to explore, or browse everything below." />
-
-      {/* ---------- CATEGORIES ---------- */}
-      <div className="grid-3">
-        {categories.map((c, i) => {
-          const subs = c.services.map((id) => services.find((s) => s.id === id)).filter(Boolean);
-          return (
-            <Reveal key={c.id} delay={0.08 * i}>
-              <TiltCard className="svc-card cat-card">
-                <div className="svc-card-img cat-card-img">
-                  <img src={c.image} alt={`${c.title} - realistic photo`} loading="lazy" />
-                </div>
-                <div className="kicker">{c.tag}</div>
-                <h3>{c.title}</h3>
-                <p className="muted">{c.desc}</p>
-                <div className="inc-title">Includes</div>
-                <ul className="dots">
-                  {subs.map((s) => <li key={s.id}>{s.title}</li>)}
-                </ul>
-                <Link to={`/services/${c.slug}`} className="more">Explore category <ArrowUpRight size={16} /></Link>
-              </TiltCard>
-            </Reveal>
-          );
-        })}
-      </div>
-
-      {/* ---------- ALL SERVICES ---------- */}
-      <section className="section">
-        <SectionHead kicker="In detail" title="Everything we offer" sub="From AI-powered products to chatbots and automation, here is what is included in each service." />
-        <div className="svc-list">
-          {services.map((s, i) => (
-            <Reveal key={s.id} className={`svc-row ${i % 2 ? "flip" : ""}`}>
-              <TiltCard className="svc-visual" max={8}>
-                <img src={s.image} alt={`${s.title} - realistic photo`} loading="lazy" className="svc-img" />
-                <div className="svc-img-shade" />
-                <motion.div className="big-icon" animate={{ rotate: [0, 4, -4, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
-                  <AnimatedIcon icon={s.icon} size={54} box={110} />
-                </motion.div>
-                <div className="big-num">{s.num}</div>
-              </TiltCard>
-
-              <div className="svc-info">
-                <div className="kicker">{s.tag}</div>
-                <h3 className="h3">{s.title}</h3>
-                <p className="muted">{s.desc}</p>
-                <div className="inc-title">What's included</div>
-                <ul className="checks two">
-                  {s.items.map((it) => <li key={it}><Check size={16} /> {it}</li>)}
-                </ul>
-                <div className="chips-row">
-                  {s.tools.map((t) => <span key={t} className="chip">{t}</span>)}
-                </div>
-                <Link to={`/services/${s.slug}`} className="more">View details <ArrowUpRight size={16} /></Link>
-              </div>
-            </Reveal>
-          ))}
+    <>
+      <section className="page-hero">
+        <div className="field" aria-hidden="true" />
+        <div className="wrap">
+          <Breadcrumbs items={crumbs} />
+          <h1 className="h1">Everything we offer</h1>
+          <p className="lead" style={{ marginTop: 18 }}>
+            From AI-powered products to chatbots and automation, here is what is included in each service. Pick a category to see every service in it, with packages, prices and delivery times.
+          </p>
+          <nav className="jump" aria-label="Service categories">
+            {categories.map((c) => (
+              <a key={c.slug} href={`#${c.slug}`} className="chip">{c.title}</a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      <Reveal className="center-cta">
-        <Magnetic><Link to="/contact" className="btn btn-primary">Request a free quote <ArrowRight size={18} /></Link></Magnetic>
-      </Reveal>
-    </div>
+      <section className="section tight" style={{ paddingTop: 8 }}>
+        <div className="wrap">
+          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 16 }}>
+            <CurrencyToggle />
+          </div>
+          <div className="cat-list">
+            {categories.map((c, i) => (
+              <article key={c.slug} id={c.slug} className="cat-row">
+                <div className="media">
+                  <Img src={c.image} alt={`${c.title}: ${c.tag}`} eager={i === 0} />
+                </div>
+                <div className="info">
+                  <p className="tag"><c.icon size={18} aria-hidden="true" /> {c.tag}</p>
+                  <h2 className="h2">{c.title}</h2>
+                  <p className="desc">{c.desc}</p>
+                  <h3 className="offer-title">Key offerings</h3>
+                  <ul className="offer-list">
+                    {c.all.map((s) => (
+                      <li key={s.key}>
+                        <Link to={s.path}>
+                          {s.title}
+                          <span>from {format(s.from, s.packages[0].pkr)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="row-foot">
+                    <div className="chips-row">
+                      {c.tools.slice(0, 5).map((t) => <span key={t} className="chip">{t}</span>)}
+                    </div>
+                    <Link to={c.path} className="btn btn-primary">Explore {c.title}</Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tint">
+        <div className="wrap">
+          <SectionHead title="How pricing works" />
+          <div className="how-grid">
+            <div className="how">
+              <h3>Fixed packages</h3>
+              <p>Every service has Basic, Standard and Premium packages with a starting price, delivery time and number of revisions, so you know what you get before you ask.</p>
+            </div>
+            <div className="how">
+              <h3>Custom quotes</h3>
+              <p>Bigger or unusual projects get a free quote. Tell us your idea and we reply within 24 hours with a plan and an honest price.</p>
+            </div>
+            <div className="how">
+              <h3>Third-party costs</h3>
+              <p>Hosting, domains, app subscriptions and AI usage are billed by the provider and paid by you directly. We tell you what to expect up front.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand title="Not sure which service you need?" text="Describe the problem you want solved. We will suggest the right service and package, and give you a free quote." />
+    </>
   );
 }

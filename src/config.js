@@ -10,3 +10,14 @@ export const BRAND = {
   whatsappDisplay: "+92 341 6985286",
   location: "Lahore, Pakistan",
 };
+
+// Package prices are stored in USD in src/data/catalog/*.js.
+// - Show both currencies with a switch:  currencies: ["USD", "PKR"]
+// - Show only one (switch disappears):   currencies: ["USD"]  or  currencies: ["PKR"]
+// PKR prices are converted from USD with usdToPkr, unless a package or add-on has its own `pkr` value.
+export const PRICING = {
+  currencies: ["USD", "PKR"],
+  defaultCurrency: "USD",
+  usdToPkr: 280,
+  pkrRoundTo: 500,
+};
