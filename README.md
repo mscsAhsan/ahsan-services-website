@@ -1,13 +1,16 @@
-# QuantAI - Premium White / Violet Services Website (Vite + React)
+# QuantAI - Services Website (Vite + React)
 
-AI & Web Engineering · Websites · Website Redesign · Web Apps & Dashboards · AI Chatbots & Assistants · AI Agents & Voice Agents · AI/ML · AI Tools & Automation
+White, glass-accented agency site with a three-level service catalogue:
+**Services → 8 categories → 45 service pages**, each with Basic / Standard / Premium packages,
+prices (USD and PKR), delivery times, revisions, add-ons, requirements and FAQs.
+Also includes the **AI chatbot (Groq + Cohere fallback)**, a working contact form and the admin dashboard.
 
-Features: custom cursor, staggered page transitions, animated icons & orbit hero,
-interactive neural-network canvas, 3D tilt cards, glassmorphism cards and floating glass navbar,
-count-up stats, **AI chatbot (Groq + Cohere fallback)**
-and a working contact form. Services are organised in 3 categories (Website Development, AI Assistants,
-AI & Automation) with a dedicated page per category and per-service packages (Basic / Standard / Premium,
-all "Custom quote" - no fixed pricing).
+| URL | Page |
+|---|---|
+| `/services` | All categories with key offerings and starting prices |
+| `/services/<category>` | Category landing page, e.g. `/services/websites` |
+| `/services/<category>/<service>` | Service page with packages, e.g. `/services/websites/wordpress-websites` |
+| `/contact?service=..&sub=..&package=..` | Contact form, pre-filled from a package button |
 
 ## 1. Run it locally
 ```bash
@@ -26,11 +29,32 @@ Check the keys are loaded: http://localhost:8787/api/health  ->  `{"ok":true,"gr
 | What | File |
 |---|---|
 | Brand name, emails, WhatsApp, location | `src/config.js` |
-| Services, stats, packages | `src/data.js` |
+| Currencies shown (USD, PKR or both) and the USD→PKR rate | `PRICING` in `src/config.js` |
+| Categories, stats, home-page packages | `src/data.js` |
+| Service pages: prices, packages, add-ons, FAQs | `src/data/catalog/<category>.js` (format in `SCHEMA.md` there) |
 | About page story | `src/pages/About.jsx` |
 | Chatbot personality & knowledge | `SYSTEM_PROMPT` in `server/llm.js` |
-| Colors | CSS variables at the top of `src/index.css` |
-| Title / SEO tags | `index.html` |
+| Colors and fonts | CSS variables at the top of `src/index.css` |
+| Page titles / descriptions | set per page with `useSeo` (`src/lib/seo.js`); defaults in `index.html` |
+
+### Prices and currency
+Prices are stored in USD. PKR is converted with `PRICING.usdToPkr`, or set a fixed local price on any
+package or add-on with `pkr: 95000`. To show one currency only, set `currencies: ["USD"]` or `["PKR"]`;
+the switch disappears.
+
+### Images
+Each category, each service page and the About page has its own image slot.
+```bash
+# add the key to .env first, as OPENAI_API_KEY=... or openai=...
+# (the project's .env is read, then the .env in the folder above it). Default model: gpt-image-2
+npm run images -- --dry     # list the 54 images and their prompts, no API calls
+npm run images              # generate the missing ones as WebP into public/images/
+npm run images -- --only=websites --force   # regenerate one group
+npm run images -- --sync    # you added images by hand: rebuild the list from disk
+```
+Generated files are listed in `src/data/image-manifest.json`. Until an image exists, the page shows the
+original category photo, so there are never broken images. Prompts live in each service's `imagePrompt`
+and at the top of `scripts/generate-images.mjs`.
 
 ## 3. How the chatbot works
 Browser -> `POST /api/chat` -> your server -> **Groq** (primary) -> if it fails -> **Cohere** (fallback).
@@ -66,8 +90,11 @@ Sessions last 7 days. Without `ADMIN_PASSWORD` the login page shows setup steps;
 ```
 server/   Express API + Groq/Cohere logic
 api/      Vercel serverless versions of the same endpoints
-src/components/  Cursor, PageWrap (transitions), Chatbot, OrbitVisual, NeuralBackground, ...
-src/pages/       Home, Services, CategoryPage, About, Contact, ServiceDetail, AdminPage, NotFound
+scripts/  generate-images.mjs (OpenAI image generation, run locally)
+src/data/catalog/  45 service pages, one file per category
+src/lib/         catalog (hierarchy), currency, seo helpers
+src/components/  Navbar (mega menu + mobile drawer), Footer, Pricing, Cards, HeroConsole, Faq, Chatbot, ...
+src/pages/       Home, Services, CategoryPage, ServicePage, About, Contact, AdminPage, NotFound
 api/admin/       Admin login, messages, queries and stats endpoints (Turso + HMAC sessions)
 api/_lib/        Turso client and session-token helpers
 ```
